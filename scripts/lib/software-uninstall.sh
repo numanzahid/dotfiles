@@ -217,10 +217,13 @@ df_inst_remove_tealdeer_data() {
 df_inst_remove_nerd_fonts() {
   local root="${XDG_DATA_HOME:-$TARGET_HOME/.local/share}/fonts"
   local stamp="${XDG_DATA_HOME:-$TARGET_HOME/.local/share}/dotfiles/cascadia-nerd-font.version"
+  local mono_conf="${XDG_CONFIG_HOME:-$TARGET_HOME/.config}/fontconfig/conf.d/60-dotfiles-monospace.conf"
 
   df_inst_untrack_managed_path "$root/dotfiles-caskaydia-cove"
   df_inst_untrack_managed_path "$root/dotfiles-jetbrains-mono"
   df_inst_untrack_managed_path "$stamp"
+  df_inst_untrack_managed_path "$mono_conf"
+  df_inst_remove_path "$mono_conf"
   df_inst_remove_path "$root/dotfiles-caskaydia-cove"
   df_inst_remove_path "$root/dotfiles-jetbrains-mono"
   df_inst_remove_path "$stamp"

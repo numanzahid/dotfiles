@@ -20,11 +20,14 @@ Install Cascadia Code and JetBrains Mono nerd fonts into user fonts
 (~/.local/share/fonts/dotfiles-*). Latest GitHub nerd-fonts release.
 Runs fc-cache. No sudo.
 
+Also makes JetBrains Mono the default "monospace" font for apps that do not name
+a font: ~/.config/fontconfig/conf.d/60-dotfiles-monospace.conf (removed on uninstall).
+
 Opt-in: not part of devbox, desktop or server installs. Normally run as
 `dotfiles install fonts` (re-run to upgrade); remove with `dotfiles uninstall fonts`.
 
 Options:
-  --uninstall  Remove dotfiles font dirs, version stamp, and journal entries
+  --uninstall  Remove dotfiles font dirs, fontconfig drop-in, version stamp, and journal entries
   --dry-run    Show actions only
   --yes, -y    Skip confirmation (with --uninstall)
   -h, --help   Show this help
@@ -55,6 +58,7 @@ esac
 if [[ "${DF_INSTALL_DRY_RUN:-0}" -eq 1 ]]; then
   echo "+ download the latest Nerd Fonts CascadiaCode and JetBrainsMono zips"
   echo "+ install them under ${XDG_DATA_HOME:-$HOME/.local/share}/fonts/dotfiles-* and run fc-cache"
+  echo "+ copy the monospace alias to ${XDG_CONFIG_HOME:-$HOME/.config}/fontconfig/conf.d/60-dotfiles-monospace.conf"
   exit 0
 fi
 
@@ -82,6 +86,27 @@ FONT_ASSETS=(
   "CascadiaCode.zip:dotfiles-caskaydia-cove"
   "JetBrainsMono.zip:dotfiles-jetbrains-mono"
 )
+
+MONO_CONF_SRC="$SCRIPT_DIR/data/fontconfig/60-dotfiles-monospace.conf"
+MONO_CONF_DEST="${XDG_CONFIG_HOME:-$HOME/.config}/fontconfig/conf.d/60-dotfiles-monospace.conf"
+
+# Make JetBrains Mono the default "monospace" font (apps that name no font).
+install_monospace_alias() {
+  [[ -f "$MONO_CONF_SRC" ]] || return 0
+  mkdir -p "$(dirname "$MONO_CONF_DEST")"
+  if cmp -s "$MONO_CONF_SRC" "$MONO_CONF_DEST" 2>/dev/null; then
+    echo "Already current: $MONO_CONF_DEST"
+  else
+    cp -f "$MONO_CONF_SRC" "$MONO_CONF_DEST"
+    echo "Default monospace font: JetBrains Mono ($MONO_CONF_DEST)"
+  fi
+  if declare -F gr_track_path >/dev/null 2>&1; then
+    gr_track_path "$MONO_CONF_DEST"
+  fi
+  if declare -F df_journal_once >/dev/null 2>&1; then
+    df_journal_once copy "$MONO_CONF_DEST" "$MONO_CONF_SRC"
+  fi
+}
 
 font_dir_has_files() {
   local dir="$1" f
@@ -184,6 +209,7 @@ fi
 
 if [[ -f "$STAMP" ]] && [[ "$(tr -d '[:space:]' <"$STAMP")" == "$tag" ]] && all_font_dirs_present; then
   echo "Already current: Nerd Fonts $tag (Cascadia Code + JetBrains Mono)"
+  install_monospace_alias
   fc-cache -f "$FONT_ROOT"
   exit 0
 fi
@@ -217,6 +243,7 @@ if all_font_dirs_present; then
   fi
 fi
 
+install_monospace_alias
 fc-cache -f "$FONT_ROOT"
 
 echo "Done."

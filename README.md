@@ -68,7 +68,7 @@ Not part of the main install scripts:
 
 ```bash
 dotfiles install fetch
-dotfiles install fonts            # Nerd fonts (re-run to upgrade); dotfiles uninstall fonts
+dotfiles install fonts            # Nerd fonts + JetBrains Mono as default monospace (re-run to upgrade); dotfiles uninstall fonts
 dotfiles install lazyvim
 dotfiles install lazyvim-lite
 dotfiles sync lazyvim

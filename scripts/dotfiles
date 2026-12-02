@@ -67,6 +67,7 @@ Commands:
       lazyvim-lite  Editor-only LazyVim
       fetch         Fastfetch banner (interactive art picker)
       fonts         Nerd fonts (Cascadia Code, JetBrains Mono) into ~/.local/share/fonts.
+                    JetBrains Mono also becomes the default monospace font (fontconfig).
                     Opt-in, not in the default install; re-run to upgrade.
                     Remove with: dotfiles uninstall fonts
       ai-config     AI agent rules plus Claude/Codex settings. devbox and
