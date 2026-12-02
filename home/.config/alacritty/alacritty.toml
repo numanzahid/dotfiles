@@ -11,20 +11,20 @@ import = ["~/.config/alacritty/dotfiles-theme.toml"]
 [env]
 TERM = "xterm-256color"
 
-# Font (CaskaydiaCove from `dotfiles install fonts` -> dotfiles-caskaydia-cove)
+# Font (JetBrains Mono from `dotfiles install fonts` -> dotfiles-jetbrains-mono)
 [font]
 size = 13.0
 
 [font.normal]
-family = "CaskaydiaCove Nerd Font Mono"
+family = "JetBrainsMono Nerd Font Mono"
 style = "Regular"
 
 [font.bold]
-family = "CaskaydiaCove Nerd Font Mono"
+family = "JetBrainsMono Nerd Font Mono"
 style = "Bold"
 
 [font.italic]
-family = "CaskaydiaCove Nerd Font Mono"
+family = "JetBrainsMono Nerd Font Mono"
 style = "Italic"
 
 # Window

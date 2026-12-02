@@ -4,7 +4,7 @@
 # Colors: themes/dotfiles (fixed; DMS writes themes/dankcolors, which is not selected).
 # Same look as the Kitty and Alacritty configs.
 
-font-family = CaskaydiaCove Nerd Font Mono
+font-family = JetBrainsMono Nerd Font Mono
 font-size = 13
 
 window-padding-x = 14
