@@ -1,0 +1,10 @@
+---
+description: Plain ASCII writing style for replies, comments and commits
+alwaysApply: true
+---
+
+- Use ASCII only in replies, code comments, commit messages and docs: normal quotes, hyphens and periods. No em dashes, en dashes, curly quotes or ellipsis characters. Keep non-ASCII only where a file or a name needs it.
+- Do not use emojis.
+- Keep writing clean, simple, natural and easy to type.
+- Get to the point fast. Be clear, conversational, authentic and practical.
+- Think ahead: mention the obvious next step in one line.
