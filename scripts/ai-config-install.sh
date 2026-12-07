@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install dotfiles-owned Claude Code and Codex settings (keys only, not whole files).
+# Install dotfiles-owned Claude Code, Codex and Grok Build settings (keys only, not whole files).
 # Also run automatically by ai-rules-install.sh, ./devbox.sh and ./desktop.sh.
 set -euo pipefail
 
@@ -21,12 +21,15 @@ usage() {
   cat <<'EOF'
 Usage: ./scripts/ai-config-install.sh [options]
 
-Merge dotfiles-owned settings into Claude Code and Codex config. Only the keys
-in the repo are set; trust entries, auth, history and UI state are never touched.
+Merge dotfiles-owned settings into Claude Code, Codex and Grok Build config. Only
+the keys in the repo are set; trust entries, auth, history and UI state are never touched.
 
 Source (home/.config/dotfiles/ai-config/):
   claude/settings.base.json   merged into ~/.claude/settings.json (jq)
+  claude/global.base.json     merged into ~/.claude.json (notification delay 3 s);
+                              skipped until Claude has created that file
   codex/config.base.toml      merged into ~/.codex/config.toml
+  grok/config.base.toml       merged into ~/.grok/config.toml (only if Grok is installed)
 
 Linked one item at a time, copied on a server (parent dirs are never replaced):
   home/.claude/statusline-command.sh -> ~/.claude/statusline-command.sh

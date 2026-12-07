@@ -1,0 +1,4 @@
+# Keys dotfiles owns in ~/.grok/config.toml; everything else is left alone.
+# One `key = value` per line, optionally under a [table].
+[ui.notifications]
+idle_threshold_secs = 3

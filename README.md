@@ -91,13 +91,15 @@ update restores the repo version. Edit them in `home/.config/{alacritty,kitty,gh
 ### Claude Code and Codex config
 
 `devbox.sh`, `desktop.sh` and `dotfiles update` install the AI rules and **merge** a few keys
-into `~/.claude/settings.json` and `~/.codex/config.toml` (both tools rewrite their config, so
+into `~/.claude/settings.json`, `~/.claude.json`, `~/.codex/config.toml` and `~/.grok/config.toml` (the tools rewrite their config, so
 nothing is symlinked whole). Servers: `dotfiles install ai-config` (copies instead of links).
 
 | Source (`home/.config/dotfiles/ai-config/`) | Target | How |
 |---|---|---|
 | `claude/settings.base.json` | `~/.claude/settings.json` | `jq` merge; repo keys win |
-| `codex/config.base.toml` | `~/.codex/config.toml` | per-key edit, validated with `tomllib` |
+| `claude/global.base.json` | `~/.claude.json` | `jq` merge of the notification delay (`messageIdleNotifThresholdMs` 3 s); only once Claude has created the file |
+| `codex/config.base.toml` | `~/.codex/config.toml` | per-key edit, validated with `tomllib`; includes terminal notifications when unfocused |
+| `grok/config.base.toml` | `~/.grok/config.toml` | same editor, only when Grok Build is installed; notification delay 3 s |
 | `home/.claude/`, `home/.codex/` skills, agents, commands, prompts | `~/.claude/`, `~/.codex/` | symlink per item (copy on server) |
 | `home/.config/dotfiles/ai-rules/cursor/*.mdc` | `~/.cursor/rules/`, `~/.claude/rules/*.md`, `~/.codex/AGENTS.md`, `~/.config/opencode/AGENTS.md` | master `.mdc`; Codex and opencode get one merged file |
 

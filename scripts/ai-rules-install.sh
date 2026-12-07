@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Install dotfiles AI agent rules (cursor, codex, opencode, claude) and the dotfiles-owned
-# Claude/Codex settings keys (see scripts/ai-config-install.sh).
+# Claude/Codex/Grok settings keys (see scripts/ai-config-install.sh).
 # Also run automatically by ./devbox.sh and ./desktop.sh (not by ./server.sh).
 # Sudo askpass (opt-in): scripts/ai-agent-sudo-install.sh.
 set -euo pipefail
@@ -23,7 +23,7 @@ usage() {
 Usage: ./scripts/ai-rules-install.sh [options]
 
 Install dotfiles AI agent rules for Cursor, Codex, opencode, and Claude Code, plus the
-dotfiles-owned keys of the Claude/Codex config (see ./scripts/ai-config-install.sh).
+dotfiles-owned keys of the Claude/Codex/Grok config (see ./scripts/ai-config-install.sh).
 
 Master source:
   home/.config/dotfiles/ai-rules/cursor/*.mdc
@@ -34,7 +34,8 @@ Destination:
   ~/.config/opencode/AGENTS.md  same merged file for opencode
   ~/.claude/rules/*.md    one file per rule (frontmatter stripped)
 
-  ~/.claude/settings.json and ~/.codex/config.toml  keys merged, not replaced
+  ~/.claude/settings.json, ~/.claude.json, ~/.codex/config.toml and ~/.grok/config.toml
+  keys merged, not replaced (notification delay and unfocused notifications)
 
 Sudo askpass is a separate opt-in script: ./scripts/ai-agent-sudo-install.sh.
 

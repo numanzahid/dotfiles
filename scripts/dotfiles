@@ -70,7 +70,8 @@ Commands:
                     JetBrains Mono also becomes the default monospace font (fontconfig).
                     Opt-in, not in the default install; re-run to upgrade.
                     Remove with: dotfiles uninstall fonts
-      ai-config     AI agent rules plus Claude/Codex settings. devbox and
+      ai-config     AI agent rules plus Claude/Codex/Grok settings
+                    (incl. 3 s idle notifications). devbox and
                     desktop already get this from update; use it on a server
                     (copies files instead of linking).
                     --nosandbox  agent sandboxes and approval prompts off

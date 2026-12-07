@@ -1,12 +1,16 @@
 #!/usr/bin/env bash
-# Merge dotfiles-owned keys into Claude Code and Codex config without owning
-# the files. Both tools rewrite their config at runtime (trust entries, UI
+# Merge dotfiles-owned keys into Claude Code, Codex and Grok Build config without
+# owning the files. The tools rewrite their config at runtime (trust entries, UI
 # counters, approvals), so we never symlink or template the whole file: only
 # the keys listed in ai-config/ are set; everything else is left alone.
 #
 #   Claude  ~/.claude/settings.json   JSON, merged with jq (repo keys win)
+#   Claude  ~/.claude.json            JSON global config (e.g. notification
+#                                     delay), merged only when the file exists
 #   Codex   ~/.codex/config.toml      TOML, line-edited key by key and
 #                                     re-parsed with python3 tomllib
+#   Grok    ~/.grok/config.toml       TOML, same editor; only when Grok Build
+#                                     is installed (~/.grok or `grok` on PATH)
 #
 # Reusable assets (statusline, skills, agents, commands, prompts) are
 # symlinked one item at a time so tool-managed siblings are never swallowed.
@@ -35,6 +39,16 @@ df_ai_config_claude_settings() {
 
 df_ai_config_codex_config() {
   printf '%s/.codex/config.toml' "$(df_ai_config_home)"
+}
+
+# Claude's global config (not settings.json): holds keys such as
+# messageIdleNotifThresholdMs and is rewritten by Claude on every run.
+df_ai_config_claude_global() {
+  printf '%s/.claude.json' "$(df_ai_config_home)"
+}
+
+df_ai_config_grok_config() {
+  printf '%s/.grok/config.toml' "$(df_ai_config_home)"
 }
 
 # ---------------------------------------------------------------------------
@@ -125,11 +139,14 @@ df_json_merge() {
   rm -f "$tmp"
 }
 
-# df_json_unmerge FILE FRAGMENT_JSON
+# df_json_unmerge FILE FRAGMENT_JSON [keep-empty]
 # Remove fragment leaves from FILE, but only where the value still equals ours.
+# Empty objects left behind are dropped, unless the third argument is keep-empty
+# (use it for ~/.claude.json, which holds many unrelated empty objects).
 df_json_unmerge() {
   local file="$1"
   local frag="$2"
+  local keep_empty="${3:-}"
   local tmp
 
   [[ -f "$file" ]] || return 0
@@ -138,8 +155,9 @@ df_json_unmerge() {
   jq --argjson f "$frag" '
     reduce ($f | paths(type != "object" and type != "array")) as $p (.;
       if getpath($p) == ($f | getpath($p)) then delpaths([$p]) else . end)
-    | walk(if type == "object" then with_entries(select(.value != {})) else . end)
-  ' "$file" >"$tmp" 2>/dev/null || true
+    | if $keep == "keep-empty" then .
+      else walk(if type == "object" then with_entries(select(.value != {})) else . end) end
+  ' --arg keep "$keep_empty" "$file" >"$tmp" 2>/dev/null || true
   if [[ ! -s "$tmp" ]]; then
     rm -f "$tmp"
     return 0
@@ -515,6 +533,22 @@ df_ai_config_link_children() {
 # Claude Code / Codex install
 # ---------------------------------------------------------------------------
 
+# Keys of ~/.claude.json that dotfiles owns. Claude creates the file on first
+# run and rewrites it constantly, so it is merged only once it exists and is
+# never created here.
+df_ai_config_install_claude_global() {
+  local base dest
+  base="$(df_ai_config_root)/claude/global.base.json"
+  dest="$(df_ai_config_claude_global)"
+
+  [[ -f "$base" ]] || return 0
+  if [[ ! -f "$dest" ]]; then
+    log "skip $dest (Claude has not run yet; the next update applies it)"
+    return 0
+  fi
+  df_json_merge "$dest" "$(cat "$base")"
+}
+
 df_ai_config_install_claude() {
   local home base dest
   home="$(df_ai_config_home)"
@@ -526,6 +560,8 @@ df_ai_config_install_claude() {
   else
     log "skip claude settings (missing $base)"
   fi
+
+  df_ai_config_install_claude_global
 
   df_ai_place "$(df_ai_config_source_dir)/.claude/statusline-command.sh" "$home/.claude/statusline-command.sh"
   df_ai_config_link_children "$(df_ai_config_source_dir)/.claude/skills" "$home/.claude/skills"
@@ -555,6 +591,20 @@ df_ai_config_install_codex() {
 
   df_ai_config_link_children "$(df_ai_config_source_dir)/.codex/prompts" "$home/.codex/prompts"
   df_ai_config_link_children "$(df_ai_config_source_dir)/.codex/skills" "$home/.codex/skills"
+}
+
+# Grok Build keeps its settings in ~/.grok/config.toml. Skipped when Grok is not
+# installed so no ~/.grok directory is created for nothing.
+df_ai_config_install_grok() {
+  local base dest
+  base="$(df_ai_config_root)/grok/config.base.toml"
+  dest="$(df_ai_config_grok_config)"
+
+  [[ -f "$base" ]] || return 0
+  if [[ ! -d "$(df_ai_config_home)/.grok" ]] && ! type -P grok >/dev/null 2>&1; then
+    return 0
+  fi
+  df_toml_merge_file "$dest" "$base"
 }
 
 # ---------------------------------------------------------------------------
@@ -623,6 +673,7 @@ df_ai_config_apply_sandbox_choice() {
 df_ai_config_install_all() {
   df_ai_config_install_claude
   df_ai_config_install_codex
+  df_ai_config_install_grok
   df_ai_config_apply_sandbox_choice
 }
 
@@ -635,8 +686,12 @@ df_ai_config_unmerge_all() {
   fi
   base="$(df_ai_config_root)/claude/settings.base.json"
   [[ -f "$base" ]] && df_json_unmerge "$(df_ai_config_claude_settings)" "$(cat "$base")"
+  base="$(df_ai_config_root)/claude/global.base.json"
+  [[ -f "$base" ]] && df_json_unmerge "$(df_ai_config_claude_global)" "$(cat "$base")" keep-empty
   base="$(df_ai_config_root)/codex/config.base.toml"
   [[ -f "$base" ]] && df_toml_unmerge_file "$(df_ai_config_codex_config)" "$base"
+  base="$(df_ai_config_root)/grok/config.base.toml"
+  [[ -f "$base" ]] && df_toml_unmerge_file "$(df_ai_config_grok_config)" "$base"
   return 0
 }
 

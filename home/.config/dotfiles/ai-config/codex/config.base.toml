@@ -6,3 +6,5 @@ approval_policy = "on-request"
 
 [tui]
 screen_reader_detection_done = true
+notification_method = "auto"
+notification_condition = "unfocused"
