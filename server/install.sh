@@ -78,6 +78,8 @@ run() {
 source "$SCRIPTS_DIR/lib/link.sh"
 # shellcheck source=../scripts/lib/component-state.sh
 source "$SCRIPTS_DIR/lib/component-state.sh"
+# shellcheck source=../scripts/lib/tmux-reload.sh
+source "$SCRIPTS_DIR/lib/tmux-reload.sh"
 # shellcheck source=../scripts/fastfetch-banner.sh
 source "$SCRIPTS_DIR/fastfetch-banner.sh"
 
@@ -501,6 +503,7 @@ install_configs() {
   run chmod 600 "$TARGET_HOME/.ssh/authorized_keys" 2>/dev/null || true
 
   install_dotfiles_cli
+  df_tmux_reload_all
   df_profile_save server
 }
 

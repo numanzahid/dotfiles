@@ -53,6 +53,7 @@ Commands:
       Stops if the repo has local changes; prompts to discard and pull.
       If ssh to GitHub fails, pulls over https for that run (remote unchanged).
       Also removes files dotfiles no longer installs (dangling links, retired copies).
+      Reloads ~/.tmux.conf in every tmux server you have running.
       Ends with a software summary: one line per tool, old -> new version.
       --force discards tracked repo changes, pulls, and reinstalls all
       software (full install, ignores the 15-day skip).

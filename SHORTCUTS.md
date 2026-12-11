@@ -246,6 +246,7 @@ Default prefix: `Ctrl+b` (tmux default).
 | Key / action | What it does |
 |--------------|----------------|
 | `prefix + Shift + I` | Install tmux plugins (TPM; run once after install) |
+| `prefix + r` | Reload `~/.tmux.conf` (`dotfiles update` does this for running servers) |
 | `prefix + c` | New window (shows fastfetch banner, then shell) |
 | `prefix + %` | Split pane horizontally |
 | `prefix + "` | Split pane vertically |

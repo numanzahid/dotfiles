@@ -64,6 +64,8 @@ source "$SCRIPTS_DIR/lib/link.sh"
 source "$SCRIPTS_DIR/lib/ai-rules.sh"
 # shellcheck source=scripts/lib/component-state.sh
 source "$SCRIPTS_DIR/lib/component-state.sh"
+# shellcheck source=scripts/lib/tmux-reload.sh
+source "$SCRIPTS_DIR/lib/tmux-reload.sh"
 # shellcheck source=scripts/lib/installer-common.sh
 source "$SCRIPTS_DIR/lib/installer-common.sh"
 
@@ -182,6 +184,7 @@ install_dotfiles() {
 
   df_relocate_stray_clone_backups
   install_dotfiles_cli
+  df_tmux_reload_all
   df_profile_save desktop
 }
 
