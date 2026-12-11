@@ -1,11 +1,12 @@
 # Edit this repo file; devbox.sh/desktop.sh (and dotfiles update) copy it to
 # ~/.config/alacritty. Copied, not linked, so DMS or another tool rewriting the
 # file never touches the repo; the next update restores this version.
-# Colors: dotfiles-theme.toml (fixed; DMS writes dank-theme.toml, which is not imported).
+# Colors: dotfiles-theme.toml (fixed base), then dank-theme.toml when DMS has written it
+# (later import wins; a missing file is skipped, so non-DMS machines keep the fixed palette).
 
 [general]
 live_config_reload = true
-import = ["~/.config/alacritty/dotfiles-theme.toml"]
+import = ["~/.config/alacritty/dotfiles-theme.toml", "~/.config/alacritty/dank-theme.toml"]
 
 # xterm-256color everywhere (local + SSH). Fine for tmux-heavy workflow; no remote alacritty terminfo.
 [env]

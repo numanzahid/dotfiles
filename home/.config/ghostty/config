@@ -1,8 +1,9 @@
 # Edit this repo file; devbox.sh/desktop.sh (and dotfiles update) copy it to
 # ~/.config/ghostty/config. Copied, not linked, so DMS or another tool rewriting the
 # file never touches the repo; the next update restores this version.
-# Colors: themes/dotfiles (fixed; DMS writes themes/dankcolors, which is not selected).
-# Same look as the Kitty and Alacritty configs.
+# Colors: themes/dotfiles (fixed base), then themes/dankcolors when DMS has written it
+# (config-file overrides the theme; the ? makes a missing file fine). Same look as
+# the Kitty and Alacritty configs.
 
 font-family = JetBrainsMono Nerd Font Mono
 font-size = 13
@@ -27,3 +28,4 @@ shell-integration-features = ssh-terminfo,ssh-env
 keybind = shift+enter=text:\n
 
 theme = dotfiles
+config-file = ?themes/dankcolors

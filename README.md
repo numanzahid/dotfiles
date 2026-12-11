@@ -87,6 +87,10 @@ SSH from Kitty or Ghostty: every profile ships the `xterm-kitty` and `xterm-ghos
 Alacritty, Kitty and Ghostty configs (with a fixed color theme) are **copied** to `~/.config`, not
 linked, so DMS or another tool rewriting them cannot dirty the repo or block `dotfiles update`; each
 update restores the repo version. Edit them in `home/.config/{alacritty,kitty,ghostty}/`.
+The fixed palette is the base; on a DMS desktop each terminal then loads the colors DMS writes
+(`dank-theme.toml`, `dank-theme.conf`, `themes/dankcolors`) so they follow the wallpaper theme. A
+missing DMS file is skipped, so other machines keep the fixed palette. tmux uses ANSI names and follows.
+To stay fixed, delete the one extra line (import, `globinclude`, `config-file`) in the repo config.
 
 ### Claude Code and Codex config
 
