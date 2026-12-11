@@ -112,7 +112,21 @@ alias egrep='egrep --color=auto'
 ##### tmux ##############################################################
 
 # Fresh CTs often start tmux while LANG is still C; -u forces UTF-8 drawing.
-alias tmux='command tmux -u'
+# Plain `tmux` attaches to a running server (as the SSH autostart does) instead of
+# piling up numbered sessions; with no server it creates `default`. Any argument, or
+# running inside tmux, goes straight through, so `tmux new -s work` still makes a new one.
+unalias tmux 2>/dev/null || true
+tmux() {
+  if [ "$#" -eq 0 ] && [ -z "${TMUX:-}" ]; then
+    if command tmux -u has-session 2>/dev/null; then
+      command tmux -u attach-session
+    else
+      command tmux -u new-session -s default
+    fi
+  else
+    command tmux -u "$@"
+  fi
+}
 
 ##### Navigation aliases ###############################################
 

@@ -245,6 +245,7 @@ Default prefix: `Ctrl+b` (tmux default).
 
 | Key / action | What it does |
 |--------------|----------------|
+| `tmux` | Attach to the running tmux, or create `default` (like the SSH autostart); `tmux new -s NAME` still makes another session |
 | `prefix + Shift + I` | Install tmux plugins (TPM; run once after install) |
 | `prefix + r` | Reload `~/.tmux.conf` (`dotfiles update` does this for running servers) |
 | `prefix + c` | New window (shows fastfetch banner, then shell) |
