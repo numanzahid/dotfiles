@@ -1,0 +1,12 @@
+---
+description: Keep non-repo files in an untracked resources/ folder
+alwaysApply: true
+---
+
+# Project resources folder
+
+- Put files that don't belong in the repo in `resources/` at the project root: notes, plans, reports, downloads, reference material, one-off scripts and scratch output.
+- Make sure `resources/` is in the project's `.gitignore`. Add `/resources/` if it's missing.
+- Never commit anything from `resources/`, and never move files from there into tracked folders unless the user asks.
+- Don't put secrets there in plain text unless the user asks. It's untracked, not private.
+- Create the folder only when it's needed.

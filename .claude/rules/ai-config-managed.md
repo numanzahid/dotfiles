@@ -18,7 +18,7 @@ paths:
 
 | What | Source in repo | Target | How |
 |---|---|---|---|
-| Rules (git, trash-cli, writing style) | `home/.config/dotfiles/ai-rules/cursor/*.mdc` (masters) | `~/.cursor/rules` (symlinks; copies on server), `~/.codex/AGENTS.md` and `~/.config/opencode/AGENTS.md` (merged), `~/.claude/rules/*.md` | `scripts/lib/ai-rules.sh` via `scripts/ai-rules-install.sh`; runs in `devbox.sh`, `desktop.sh` and `dotfiles update` |
+| Rules (git, trash-cli, writing style, project resources) | `home/.config/dotfiles/ai-rules/cursor/*.mdc` (masters) | `~/.cursor/rules` (symlinks; copies on server), `~/.codex/AGENTS.md` and `~/.config/opencode/AGENTS.md` (merged), `~/.claude/rules/*.md` | `scripts/lib/ai-rules.sh` via `scripts/ai-rules-install.sh`; runs in `devbox.sh`, `desktop.sh` and `dotfiles update` |
 | Claude settings | `home/.config/dotfiles/ai-config/claude/settings.base.json` | `~/.claude/settings.json` | `jq` recursive merge, repo keys win |
 | Claude global config | `home/.config/dotfiles/ai-config/claude/global.base.json` | `~/.claude.json` (notification delay `messageIdleNotifThresholdMs`; not `settings.json`) | `jq` merge, only when the file exists, never created; unmerge keeps unrelated empty objects |
 | Codex settings | `home/.config/dotfiles/ai-config/codex/config.base.toml` | `~/.codex/config.toml` | per-key line edit, re-parsed with `tomllib` before writing |
