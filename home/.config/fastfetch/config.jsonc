@@ -10,7 +10,10 @@
     }
   },
   "display": {
-    "separator": " "
+    "separator": " ",
+    "size": {
+      "ndigits": 1
+    }
   },
   "modules": [
     {
@@ -23,7 +26,8 @@
     },
     {
       "key": "│ {#34}{icon} distro  {#keys}│",
-      "type": "os"
+      "type": "os",
+      "format": "{name} {version-id}"
     },
     {
       "key": "│ {#35} kernel  {#keys}│",
@@ -40,6 +44,7 @@
     {
       "key": "│ {#33}󰍛 cpu     {#keys}│",
       "type": "cpu",
+      "format": "{name} ({cores-logical})",
       "showPeCoreCount": true
     },
     {
@@ -48,13 +53,14 @@
     },
     {
       "key": "│ {#34}󰉉 disk    {#keys}│",
-      "type": "disk"
+      "type": "disk",
+      "format": "{size-used} / {size-total} ({size-percentage})"
     },
     {
       "key": "│ {#35}󰍹 display {#keys}│",
       "type": "display",
-      "compactType": "none",
-      "preciseRefreshRate": true
+      "format": "{width}x{height} @ {refresh-rate}Hz",
+      "compactType": "none"
     },
     {
       "key": "│ {#31}󱦂 ip      {#keys}│",
