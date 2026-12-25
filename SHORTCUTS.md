@@ -323,7 +323,6 @@ Bump plugin pins: `:Lazy update` in nvim on one machine, commit lock, sync on ot
 | `fetch` / fastfetch wrapper | Yes (if fastfetch installed) |
 | `btop` | Yes (GitHub binary; `~/.config/btop/btop.conf` copied) |
 | `gdu` | Yes (GitHub binary; `~/.install-scripts/gdu-install-update.sh` after copy-install) |
-| `.gitconfig` | Copied (not symlinked) |
 | `..`, `mkcd`, `alert`, tmux alias | Yes |
 
 Server hosts can still use `dotfiles` if the clone remains, or the copy under `~/.install-scripts/dotfiles-cli/` after `server.sh`.

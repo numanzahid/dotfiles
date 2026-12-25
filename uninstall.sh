@@ -339,6 +339,9 @@ collect_home_dests() {
     done <"$file"
   fi
 
+  # The user owns ~/.gitconfig. Older journals still list it.
+  unset 'seen[$TARGET_HOME/.gitconfig]'
+
   if ((${#seen[@]} == 0)); then
     return 0
   fi
@@ -390,7 +393,6 @@ seed_home_configs() {
     .inputrc \
     .tmux.conf \
     .shell_aliases_interactive.sh \
-    .gitconfig \
     .config/dotfiles/prompt.sh \
     .config/dotfiles/locale.sh \
     .config/nvim \
@@ -455,9 +457,6 @@ seed_workstation() {
   seed_if_exists git-clone "$TARGET_HOME/.fzf"
   seed_if_exists copy "$TARGET_HOME/.fzf.bash"
   seed_if_exists git-clone "$TARGET_HOME/.tmux/plugins/tpm"
-  if [[ -L "$TARGET_HOME/.gitconfig" ]]; then
-    seed_if_new link "$TARGET_HOME/.gitconfig"
-  fi
   seed_if_exists copy "$TARGET_HOME/pfetch-install-update.sh"
   seed_if_exists copy "$TARGET_HOME/pfetch-install-update.lib.sh"
   seed_if_exists copy "$TARGET_HOME/.config/pfetch/pfetchrc"
@@ -585,14 +584,9 @@ remove_legacy_home_artifacts() {
     remove_home_path "$f"
   done
 
-  # Light hosts do not use gitconfig/fzf/tpm. If bashrc is a real file,
+  # Light hosts do not use fzf/tpm. If bashrc is a real file,
   # drop those workstation leftovers. Do not do this on a symlink install.
   if is_copy_install_home; then
-    dest="$TARGET_HOME/.gitconfig"
-    if [[ -L "$dest" ]]; then
-      log "remove leftover gitconfig symlink (copy-install does not use it): $dest -> $(readlink "$dest")"
-      remove_home_path "$dest"
-    fi
     dest="$TARGET_HOME/.fzf"
     if [[ -d "$dest" && ( -x "$dest/install" || -d "$dest/.git" ) ]]; then
       log "remove leftover fzf clone: $dest"

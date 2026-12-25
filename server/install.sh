@@ -34,8 +34,7 @@ Full install (default): copy configs, OS packages (apt or dnf), and Neovim.
 Does not install: fzf, zoxide, lazygit, gh, tldr,
 TPM/tmux plugins, or nerd fonts.
 
-Installs: base packages (apt or dnf), neovim, btop, gdu. Copies .gitconfig
-and btop config.
+Installs: base packages (apt or dnf), neovim, btop, gdu. Copies btop config.
 
 Options:
   --configs-only   Copy configs only (no OS packages or Neovim)
@@ -464,7 +463,6 @@ install_configs() {
     local dest
     for dest in \
       "$TARGET_HOME/.bashrc" \
-      "$TARGET_HOME/.gitconfig" \
       "$TARGET_HOME/.config/dotfiles/prompt.sh" \
       "$TARGET_HOME/.shell_aliases_interactive.sh" \
       "$TARGET_HOME/.inputrc" \
@@ -486,7 +484,6 @@ install_configs() {
   copy_file "$SOURCE_DIR/.config/dotfiles/locale.sh" "$TARGET_HOME/.config/dotfiles/locale.sh"
   copy_file "$SERVER_DIR/shell_aliases_interactive.sh" "$TARGET_HOME/.shell_aliases_interactive.sh"
   copy_file "$SOURCE_DIR/.inputrc" "$TARGET_HOME/.inputrc"
-  copy_if_missing "$SOURCE_DIR/.gitconfig" "$TARGET_HOME/.gitconfig"
   copy_file "$SOURCE_DIR/.profile" "$TARGET_HOME/.profile"
   copy_file "$SERVER_DIR/tmux.conf" "$TARGET_HOME/.tmux.conf"
   copy_terminfo

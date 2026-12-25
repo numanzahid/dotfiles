@@ -27,7 +27,7 @@ Each script does a **full install** by default: configs, packages, CLI tools, tm
 
 **devbox/desktop** includes: bat, fd, zoxide, eza, lazygit, gh, neovim, btop, gdu, fzf, tldr, TPM (desktop adds starship). Nerd fonts are opt-in: `dotfiles install fonts`.
 
-**server** is slimmer: copied configs (including `.gitconfig` and `btop`), base OS packages (apt or dnf), neovim, btop, gdu (no fzf, zoxide, lazygit, gh, tldr, TPM).
+**server** is slimmer: copied configs (including `btop`), base OS packages (apt or dnf), neovim, btop, gdu (no fzf, zoxide, lazygit, gh, tldr, TPM).
 
 Installer options (all profiles):
 
