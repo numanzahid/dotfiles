@@ -30,7 +30,7 @@
       "format": "{name} {version-id}"
     },
     {
-      "key": "│ {#35} kernel  {#keys}│",
+      "key": "│ {#95} kernel  {#keys}│",
       "type": "kernel"
     },
     {
@@ -57,7 +57,7 @@
       "format": "{size-used} / {size-total} ({size-percentage})"
     },
     {
-      "key": "│ {#35}󰍹 display {#keys}│",
+      "key": "│ {#95}󰍹 display {#keys}│",
       "type": "display",
       "format": "{width}x{height} @ {refresh-rate}Hz",
       "compactType": "none"
