@@ -12,7 +12,7 @@ For Claude Code as the main agent only. Other agents and delegates ignore this.
 Use the latest version of these; check the model list instead of guessing. If I name other models, use those.
 
 - Grok and Composer (Cursor / Grok Build).
-- DeepSeek Flash (OpenCode Go).
+- DeepSeek Flash (OpenCode Go), never the Fast variant.
 - GLM Flash (OpenCode Go), only as a backup for DeepSeek. Never non-Flash GLM, it is too expensive.
 
 ## Delegating
