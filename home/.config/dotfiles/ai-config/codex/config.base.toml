@@ -3,6 +3,9 @@
 # SUDO_ASKPASS live in ai-agent-sudo-install.sh. Trust entries ([projects.*]) and
 # UI counters are machine state and stay out of the repo.
 approval_policy = "on-request"
+model_reasoning_effort = "medium"
+# Compact before the default (about 90% of the context window).
+model_auto_compact_token_limit = 200000
 
 [tui]
 screen_reader_detection_done = true
