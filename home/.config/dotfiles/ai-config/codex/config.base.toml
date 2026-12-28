@@ -8,6 +8,8 @@ model_reasoning_effort = "medium"
 model_auto_compact_token_limit = 200000
 
 [tui]
+# Same fields as the Claude status line.
+status_line = ["project-name", "git-branch", "thread-title", "model-with-reasoning", "five-hour-limit", "weekly-limit"]
 screen_reader_detection_done = true
 notification_method = "auto"
 notification_condition = "unfocused"
