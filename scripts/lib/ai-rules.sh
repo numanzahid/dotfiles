@@ -2,6 +2,7 @@
 # Install dotfiles AI agent rules.
 # Cursor .mdc files are the master source (linked, or copied on a server). Claude gets one .md per rule.
 # Codex and opencode each get one AGENTS.md (merged from all rules). Used by ai-rules-install.sh.
+# ai-rules/codex/ and ai-rules/claude/ hold rules for that one agent only.
 # Requires: SOURCE_DIR, log, run, and link.sh helpers.
 
 # shellcheck source=ai-config.sh
@@ -13,6 +14,16 @@ df_ai_rules_root() {
 
 df_ai_rules_cursor_src_dir() {
   printf '%s/cursor' "$(df_ai_rules_root)"
+}
+
+# Rules for one agent only (codex, claude), one path per line.
+df_ai_rules_agent_sources() {
+  local dir f
+  dir="$(df_ai_rules_root)/$1"
+  for f in "$dir"/*.mdc; do
+    [[ -f "$f" ]] && printf '%s\n' "$f"
+  done
+  return 0
 }
 
 df_ai_rules_cursor_dest_dir() {
@@ -252,14 +263,19 @@ df_ai_rules_write_generated_copy() {
   log "wrote: $dest"
 }
 
+# Merge the shared rules into DEST, plus AGENT's own rules when given.
 df_ai_rules_build_codex_file() {
   local dest="$1"
+  local agent="${2:-}"
   local tmp first=1 f
   local -a sources=()
 
   while IFS= read -r f; do
     [[ -n "$f" ]] && sources+=("$f")
-  done < <(df_ai_rules_collect_mdc_sources)
+  done < <(
+    df_ai_rules_collect_mdc_sources
+    [[ -z "$agent" ]] || df_ai_rules_agent_sources "$agent"
+  )
 
   if ((${#sources[@]} == 0)); then
     log "skip codex rules (no .mdc sources)"
@@ -290,7 +306,7 @@ df_ai_rules_install_merged() {
   mkdir -p "$(dirname "$dest")"
   tmp="$(mktemp)"
 
-  if ! df_ai_rules_build_codex_file "$tmp"; then
+  if ! df_ai_rules_build_codex_file "$tmp" "$label"; then
     rm -f "$tmp"
     return 0
   fi
@@ -336,7 +352,10 @@ df_ai_rules_install_claude() {
     [[ -n "$mdc" ]] || continue
     dest="$rules_dir/$(df_ai_rules_markdown_name "$mdc")"
     df_ai_rules_write_generated_copy "$mdc" "$dest"
-  done < <(df_ai_rules_collect_mdc_sources)
+  done < <(
+    df_ai_rules_collect_mdc_sources
+    df_ai_rules_agent_sources claude
+  )
 }
 
 df_ai_rules_cursor_cli_config() {
@@ -429,9 +448,9 @@ df_ai_rules_list_repo() {
   else
     printf '  cursor  master: %s\n' "$(df_ai_rules_basename_list "${files[@]}")"
   fi
-  printf '  codex   one file: ~/.codex/AGENTS.md (merged from all .mdc)\n'
+  printf '  codex   one file: ~/.codex/AGENTS.md (shared .mdc plus codex/)\n'
   printf '  opencode one file: ~/.config/opencode/AGENTS.md (merged from all .mdc)\n'
-  printf '  claude  one file per rule: ~/.claude/rules/*.md\n'
+  printf '  claude  one file per rule: ~/.claude/rules/*.md (shared plus claude/)\n'
 }
 
 df_ai_rules_dest_status() {

@@ -106,6 +106,7 @@ nothing is symlinked whole). Servers: `dotfiles install ai-config` (copies inste
 | `grok/config.base.toml` | `~/.grok/config.toml` | same editor, only when Grok Build is installed; notification delay 3 s |
 | `home/.claude/`, `home/.codex/` skills, agents, commands, prompts | `~/.claude/`, `~/.codex/` | symlink per item (copy on server) |
 | `home/.config/dotfiles/ai-rules/cursor/*.mdc` | `~/.cursor/rules/`, `~/.claude/rules/*.md`, `~/.codex/AGENTS.md`, `~/.config/opencode/AGENTS.md` | master `.mdc`; Codex and opencode get one merged file |
+| `home/.config/dotfiles/ai-rules/{codex,claude}/*.mdc` | `~/.codex/AGENTS.md` or `~/.claude/rules/` | rules for that one agent |
 
 Add a key to a base file and re-run to roll it out. Auth, history and project trust are never
 touched; a pre-merge backup is kept in `~/.local/share/dotfiles/backups/ai-config/`.

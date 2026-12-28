@@ -19,6 +19,7 @@ paths:
 | What | Source in repo | Target | How |
 |---|---|---|---|
 | Rules (git, trash-cli, writing style, project resources) | `home/.config/dotfiles/ai-rules/cursor/*.mdc` (masters) | `~/.cursor/rules` (symlinks; copies on server), `~/.codex/AGENTS.md` and `~/.config/opencode/AGENTS.md` (merged), `~/.claude/rules/*.md` | `scripts/lib/ai-rules.sh` via `scripts/ai-rules-install.sh`; runs in `devbox.sh`, `desktop.sh` and `dotfiles update` |
+| One-agent rules (subagent limits) | `home/.config/dotfiles/ai-rules/{codex,claude}/*.mdc` | `codex/` into `~/.codex/AGENTS.md`, `claude/` into `~/.claude/rules/*.md` | same installer |
 | Claude settings | `home/.config/dotfiles/ai-config/claude/settings.base.json` | `~/.claude/settings.json` | `jq` recursive merge, repo keys win |
 | Claude global config | `home/.config/dotfiles/ai-config/claude/global.base.json` | `~/.claude.json` (notification delay `messageIdleNotifThresholdMs`; not `settings.json`) | `jq` merge, only when the file exists, never created; unmerge keeps unrelated empty objects |
 | Codex settings | `home/.config/dotfiles/ai-config/codex/config.base.toml` | `~/.codex/config.toml` | per-key line edit, re-parsed with `tomllib` before writing |
@@ -49,7 +50,8 @@ All logic lives in `scripts/lib/ai-config.sh` (merge helpers, agent sudo) and `s
   for anything the AI scripts install; it copies when `df_ai_copy_mode` is true (server profile, or `--copy`).
 - Keep merges idempotent and journaled (`patch`); every write is validated and a pre-merge
   copy goes to `~/.local/share/dotfiles/backups/ai-config/`.
-- Keep Cursor, Codex, opencode and Claude rule content identical: the `.mdc` is the master.
+- Keep shared Cursor, Codex, opencode and Claude rule content identical: the `.mdc` is the master.
+  Agent-specific rules go in `ai-rules/codex/` or `ai-rules/claude/`.
 
 ## This repo's own rules
 

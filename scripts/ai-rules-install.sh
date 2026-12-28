@@ -26,7 +26,8 @@ Install dotfiles AI agent rules for Cursor, Codex, opencode, and Claude Code, pl
 dotfiles-owned keys of the Claude/Codex/Grok config (see ./scripts/ai-config-install.sh).
 
 Master source:
-  home/.config/dotfiles/ai-rules/cursor/*.mdc
+  home/.config/dotfiles/ai-rules/cursor/*.mdc        all agents
+  home/.config/dotfiles/ai-rules/{codex,claude}/*.mdc  that agent only
 
 Destination:
   ~/.cursor/rules/*.mdc   symlinks to repo (copies on a server); add custom *.mdc here

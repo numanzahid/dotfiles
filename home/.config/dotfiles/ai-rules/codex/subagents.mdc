@@ -1,0 +1,26 @@
+---
+description: Codex subagent and delegation limits
+alwaysApply: true
+---
+
+# Subagents and usage limits
+
+For Codex as the main agent only. Other agents and delegates ignore this.
+
+## Models
+
+Use the latest version of these; check the model list instead of guessing. If I name other models, use those.
+
+- Grok and Composer (Cursor / Grok Build).
+- DeepSeek Flash (OpenCode Go).
+- GLM Flash (OpenCode Go), only as a backup for DeepSeek. Never non-Flash GLM, it is too expensive.
+
+## Delegating
+
+- For subagents, delegates or parallel work, use those models. Several agents may share one. Keep review and main tasks for yourself.
+- In T3: use `delegate_task`, with `fastMode: false` for Cursor.
+- Without T3: run `grok -m <model> -p "<brief>"` or `opencode run -m <provider/model> "<brief>"`. List models with `grok models` or `opencode models`.
+- Use `spawn_agent` only when I ask for a Codex subagent. Set `fork_turns` to `"none"` and pass a short handover.
+- If a tool or model is not available, tell me. Do not fall back to `spawn_agent`.
+- Keep briefs short: goal, constraints, file paths. No pasted file contents.
+- Do not sleep or poll while agents run.
