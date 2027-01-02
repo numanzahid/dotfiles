@@ -1,0 +1,10 @@
+---
+description: Browser automation with the global Playwright, always closed afterwards
+alwaysApply: true
+---
+
+# Browser automation
+
+- For browser automation and visual checks, use the globally installed Playwright with headless Chromium. Reuse installed browsers.
+- Do not add Playwright or browsers to a project. If it is missing, tell me.
+- Always close every browser and session you started, also when a task or test fails. Leave no orphaned processes.
